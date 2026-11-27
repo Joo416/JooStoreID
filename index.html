@@ -1492,10 +1492,9 @@ body{
   <div class="admin-login-box">
     <div class="admin-login-header"><h2>🔐 ADMIN LOGIN</h2></div>
     <div class="admin-login-body">
-      <label>Password Admin</label>
-      <input type="password" id="adminPasswordInput" class="admin-input" placeholder="Masukkan password..." maxlength="30" autocomplete="off">
+      <label>Masuk dengan akun Google admin</label>
       <div class="admin-error-msg" id="adminErrorMsg"></div>
-      <button class="admin-login-btn" onclick="submitAdminLogin()"><span>🔓 MASUK</span></button>
+      <button class="admin-login-btn" id="googleLoginBtn" onclick="submitAdminLogin()"><span>🔐 LOGIN DENGAN GOOGLE</span></button>
       <button class="admin-cancel-btn" onclick="cancelAdminLogin()">Batal</button>
     </div>
   </div>
@@ -1781,6 +1780,7 @@ body{
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBXbFTZTK3rfdDjAK-xWtMhCR4JpZWTHVo",
@@ -1795,7 +1795,11 @@ const firebaseApp = initializeApp(firebaseConfig);
 const db = getDatabase(firebaseApp);
 
 const WA_NUMBER = '6285166867145';
-const ADMIN_PASSWORD_HASH = '15e8bfd8ce659cddf98800e40ba610edb31d6ee677e87f36c7ee18ba649bc8ce';
+const ADMIN_EMAIL = 'amoraarik6@gmail.com';
+const auth = getAuth(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account', login_hint: ADMIN_EMAIL });
+setPersistence(auth, browserLocalPersistence).catch(() => {});
 
 let currentFruit = {};
 let adminLoggedIn = false;
@@ -2977,8 +2981,8 @@ document.addEventListener('keydown', e => {
     closeAdmin();
     cancelAdminLogin();
   }
-  if (e.key === 'Enter' && document.getElementById('adminLoginOverlay').classList.contains('active')) {
-    submitAdminLogin();
+  if (e.key === 'Escape' && document.getElementById('adminLoginOverlay').classList.contains('active')) {
+    cancelAdminLogin();
   }
 });
 
@@ -3006,43 +3010,65 @@ document.getElementById('navLogo').addEventListener('click', function() {
 });
 
 function openAdminLogin() {
-  document.getElementById('adminPasswordInput').value = '';
   document.getElementById('adminErrorMsg').textContent = '';
-  document.getElementById('adminPasswordInput').classList.remove('admin-input-error');
   document.getElementById('adminLoginOverlay').classList.add('active');
   document.body.style.overflow = 'hidden';
-  setTimeout(() => document.getElementById('adminPasswordInput').focus(), 300);
 }
 function cancelAdminLogin() {
   document.getElementById('adminLoginOverlay').classList.remove('active');
   document.body.style.overflow = '';
 }
-async function submitAdminLogin() {
-  const val = document.getElementById('adminPasswordInput').value;
-  const input = document.getElementById('adminPasswordInput');
+function isAdminUser(user) {
+  return !!user && user.emailVerified === true &&
+    (user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+}
+function showLoginError(msg) {
   const err = document.getElementById('adminErrorMsg');
-  const msgBuffer = new TextEncoder().encode(val);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-  const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2,'0')).join('');
-  if (hashHex === ADMIN_PASSWORD_HASH) {
-    adminLoggedIn = true;
-    cancelAdminLogin();
-    openAdminPanel();
-  } else {
-    input.classList.add('admin-input-error');
-    err.textContent = '❌ Password salah, coba lagi!';
-    input.value = '';
-    setTimeout(() => {
-      input.classList.remove('admin-input-error');
-      err.textContent = '';
-    }, 2000);
+  err.textContent = msg;
+  setTimeout(() => { err.textContent = ''; }, 4000);
+}
+async function submitAdminLogin() {
+  const btn = document.getElementById('googleLoginBtn');
+  btn.disabled = true;
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (e) {
+    if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
+      try { await signInWithRedirect(auth, googleProvider); return; } catch (e2) {}
+    }
+    if (!e || (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request')) {
+      showLoginError('❌ Login gagal' + (e && e.code ? ' (' + e.code + ')' : '') + ', coba lagi!');
+    }
+  } finally {
+    btn.disabled = false;
   }
 }
-function logoutAdmin() {
+async function logoutAdmin() {
   adminLoggedIn = false;
   closeAdmin();
+  try { await signOut(auth); } catch (e) {}
   showToast('🔒 Berhasil logout dari Admin Panel');
 }
+
+let pendingOpenPanel = false;
+onAuthStateChanged(auth, async (user) => {
+  if (isAdminUser(user)) {
+    adminLoggedIn = true;
+    if (pendingOpenPanel || document.getElementById('adminLoginOverlay').classList.contains('active')) {
+      pendingOpenPanel = false;
+      cancelAdminLogin();
+      openAdminPanel();
+    }
+  } else {
+    adminLoggedIn = false;
+    if (user) {
+      try { await signOut(auth); } catch (e) {}
+      openAdminLogin();
+      showLoginError('❌ Akun ' + (user.email || '') + ' tidak punya akses admin!');
+    }
+  }
+});
+getRedirectResult(auth).then(r => { if (r && r.user) pendingOpenPanel = true; }).catch(() => {});
 
 function openAdminPanel() {
   syncAdminPanel();
@@ -3129,6 +3155,12 @@ function applyAdmin() {
   if (JSON.stringify(layoutNew) !== JSON.stringify(computeLayout(layoutState))) changed++;
   layoutState = layoutNew;
   applyLayout();
+  if (!isAdminUser(auth.currentUser)) {
+    showToast('⚠️ Sesi login habis, login Google lagi!', true);
+    closeAdmin();
+    openAdminLogin();
+    return;
+  }
   Promise.all([
     set(ref(db, 'stok'), saveData),
     set(ref(db, 'harga'), savePriceData),
@@ -3139,9 +3171,9 @@ function applyAdmin() {
       closeAdmin();
       showToast(`✅ Perubahan disimpan! ${changed} perubahan diterapkan`);
     })
-    .catch(() => {
-      closeAdmin();
-      showToast('⚠️ Gagal simpan ke server, cek koneksi!', true);
+    .catch((e) => {
+      const denied = e && /permission/i.test(String(e.code || e.message));
+      showToast(denied ? '⚠️ Ditolak server: cek Rules Firebase & login Google!' : '⚠️ Gagal simpan ke server, cek koneksi!', true);
     });
 }
 
