@@ -1779,7 +1779,7 @@ body{
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -1796,6 +1796,12 @@ const db = getDatabase(firebaseApp);
 
 const WA_NUMBER = '6285166867145';
 const ADMIN_EMAIL = 'amoraarik6@gmail.com';
+/* Penanda: data dari server sudah dimuat. Simpan diblokir sebelum semua siap,
+   supaya nilai bawaan/kosong tidak menimpa data asli di database. */
+const dbLoaded = { stok:false, harga:false, joki:false, susunan:false, produk:false };
+function dbErr(name) {
+  return (e) => { console.error('Gagal baca ' + name, e); try { showToast('⚠️ Gagal membaca data "' + name + '" dari server', true); } catch (_) {} };
+}
 const auth = getAuth(firebaseApp);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account', login_hint: ADMIN_EMAIL });
@@ -1846,8 +1852,9 @@ function applyStockData(data) {
 onValue(ref(db, 'stok'), (snapshot) => {
   const data = snapshot.val();
   lastStock = data;
+  dbLoaded.stok = true;
   if (data) applyStockData(data);
-});
+}, dbErr('stok'));
 
 function applyPriceData(data) {
   if (!data) return;
@@ -1867,8 +1874,9 @@ function applyPriceData(data) {
 onValue(ref(db, 'harga'), (snapshot) => {
   const data = snapshot.val();
   lastPrice = data;
+  dbLoaded.harga = true;
   if (data) applyPriceData(data);
-});
+}, dbErr('harga'));
 
 const floatObs = new IntersectionObserver(entries => {
   entries.forEach(e => {
@@ -2043,8 +2051,9 @@ function renderCustomProducts(data) {
 }
 
 onValue(ref(db, 'produk'), (snapshot) => {
+  dbLoaded.produk = true;
   renderCustomProducts(snapshot.val());
-});
+}, dbErr('produk'));
 
 /* ---------- Hapus latar belakang otomatis ----------
    Mencari warna latar dari piksel tepi gambar, lalu menghapus area
@@ -2726,11 +2735,12 @@ function collectJokiForSave() {
 
 onValue(ref(db, 'joki'), (snapshot) => {
   const data = snapshot.val();
+  dbLoaded.joki = true;
   jokiState = data ? normalizeJoki(data.categories) : cloneJoki(DEFAULT_JOKI);
   renderJoki();
   const panelOpen = document.getElementById('adminOverlay').classList.contains('active');
   if (!panelOpen) loadJokiEditor();
-});
+}, dbErr('joki'));
 
 /* =========================================================
    SUSUN TAMPILAN BUAH — FRUIT (atas) & SKIN FRUIT (bawah)
@@ -2893,11 +2903,12 @@ function moveLayoutItem(action) {
 })();
 
 onValue(ref(db, 'susunan'), (snapshot) => {
+  dbLoaded.susunan = true;
   layoutState = snapshot.val() || null;
   applyLayout();
   const panelOpen = document.getElementById('adminOverlay').classList.contains('active');
   if (!panelOpen) loadLayoutEditor();
-});
+}, dbErr('susunan'));
 
 applyLayout();
 loadLayoutEditor();
@@ -3107,6 +3118,16 @@ function setStock(id, status, btn) {
 }
 
 function applyAdmin() {
+  if (!isAdminUser(auth.currentUser)) {
+    showToast('⚠️ Sesi login habis, login Google lagi!', true);
+    closeAdmin();
+    openAdminLogin();
+    return;
+  }
+  if (!Object.values(dbLoaded).every(Boolean)) {
+    showToast('⏳ Data dari server belum selesai dimuat, tunggu sebentar lalu simpan lagi', true);
+    return;
+  }
   const saveData = {};
   const savePriceData = {};
   let changed = 0;
@@ -3155,18 +3176,14 @@ function applyAdmin() {
   if (JSON.stringify(layoutNew) !== JSON.stringify(computeLayout(layoutState))) changed++;
   layoutState = layoutNew;
   applyLayout();
-  if (!isAdminUser(auth.currentUser)) {
-    showToast('⚠️ Sesi login habis, login Google lagi!', true);
-    closeAdmin();
-    openAdminLogin();
-    return;
-  }
-  Promise.all([
-    set(ref(db, 'stok'), saveData),
-    set(ref(db, 'harga'), savePriceData),
-    set(ref(db, 'joki'), { v: 1, updatedAt: Date.now(), categories: jokiClean }),
-    set(ref(db, 'susunan'), layoutNew)
-  ])
+  /* Satu penulisan atomik (semua berhasil atau semua gagal) dan hanya
+     mengubah item yang ada, tidak menghapus data lain di node stok/harga. */
+  const updates = {};
+  Object.keys(saveData).forEach(id => { updates['stok/' + id] = saveData[id]; });
+  Object.keys(savePriceData).forEach(id => { updates['harga/' + id] = savePriceData[id]; });
+  updates['joki'] = { v: 1, updatedAt: Date.now(), categories: jokiClean };
+  updates['susunan'] = layoutNew;
+  update(ref(db), updates)
     .then(() => {
       closeAdmin();
       showToast(`✅ Perubahan disimpan! ${changed} perubahan diterapkan`);
