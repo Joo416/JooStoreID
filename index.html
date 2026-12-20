@@ -254,6 +254,13 @@ box-shadow:0 20px 55px rgba(10,18,64,0.3),0 0 0 1px rgba(255,215,0,0.18) inset,0
 
 /* ADMIN: kotak tambah produk baru / layanan baru */
 .admin-add-box{display:flex;flex-direction:column;gap:8px;padding:12px;margin-bottom:10px;background:#fff;border:1px dashed rgba(20,25,45,0.25);border-radius:12px}
+.desc-removed{display:none!important}
+.desc-edit-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.desc-edit-head label{flex:1 1 100%;margin:0}
+.desc-status{flex:1;font-size:0.66rem;font-weight:800;color:#059669}
+.desc-edit-box.is-deleted .desc-status{color:#dc2626}
+.desc-edit-box textarea{min-height:120px;font-family:monospace;font-size:0.72rem;line-height:1.45}
+.desc-edit-box.is-deleted textarea{opacity:.45}
 .admin-add-box label{display:block;margin-bottom:3px;font-size:0.68rem;font-weight:800;color:rgba(20,25,45,0.55)}
 .admin-field{width:100%;min-height:38px;padding:7px 10px;border:1px solid rgba(20,25,45,0.15);border-radius:8px;outline:none;font-family:'Poppins',sans-serif;font-size:0.78rem;font-weight:700;color:#0a0f2e}
 .admin-field:focus{border-color:#ff8400}
@@ -477,14 +484,12 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 <img src="https://www.image2url.com/r2/default/images/1786876830864-25703870-44f4-49e1-b45f-4e61a65e7e86.jpg" alt="Blox Fruit">
 </div>
 <h3>BLOX FRUIT</h3>
-<p>Fruit ready stock &amp; Joki Level, Belly, Mastery, Raid, Sword</p>
 </div>
 <div class="home-card card-fisch" onclick="showCategory('fisch')">
 <div class="home-card-img">
 <img src="https://www.image2url.com/r2/default/images/1786876956723-f5f6b2c5-9562-4cd6-adc6-ff2bc763ce2d.jpg" alt="Fisch">
 </div>
 <h3>FISCH</h3>
-<p>C$ Cash &amp; koleksi ROD fishing item</p>
 </div>
 </div>
 </div><!-- end main-home -->
@@ -500,7 +505,7 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 
 <!-- TAB BUAH -->
 <div id="tab-buah" class="tab-panel active">
-<div class="notice-box">
+<div class="notice-box" id="descBuahNotice">
 <div style="font-size:1.4rem;flex-shrink:0"></div>
 <p>Click buah untuk langsung order via WhatsApp.</p>
 </div>
@@ -622,12 +627,12 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 
 <!-- TAB JOKI -->
 <div id="tab-joki" class="tab-panel">
-<div class="notice-box">
+<div class="notice-box" id="descJokiNotice">
 <div style="font-size:1.4rem;flex-shrink:0">✅</div>
 <p>Joki Online 24 JAM. Klik tombol order untuk langsung chat ya!</p>
 </div>
 
-<div class="joki-desc-box">
+<div class="joki-desc-box" id="descJokiBox">
 <div class="joki-desc-header">
 <span class="joki-desc-icon">📋</span>
 <h3>DESKRIPSI LAYANAN JOKI</h3>
@@ -922,28 +927,9 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 <div class="admin-section-title">⭐ Fisch — Joki Level</div>
 <div id="adminJokiLevelEditor"></div>
 
-<div class="admin-section-title">📝 Deskripsi Tiap Tab</div>
-<div class="admin-joki-hint">Edit isi kotak deskripsi di tiap tab (boleh pakai tag HTML dasar seperti &lt;strong&gt;, &lt;br&gt;, &lt;ul&gt;&lt;li&gt;). Kosongkan untuk kembali ke teks bawaan.</div>
-<div class="admin-add-box">
-<label>Blox Fruit — Buah (kotak Trade Info)</label>
-<textarea class="admin-field" id="descEditTradeInfo"></textarea>
-</div>
-<div class="admin-add-box">
-<label>Blox Fruit — Joki (deskripsi Indonesia)</label>
-<textarea class="admin-field" id="descEditJokiId"></textarea>
-</div>
-<div class="admin-add-box">
-<label>Blox Fruit — Joki (deskripsi English)</label>
-<textarea class="admin-field" id="descEditJokiEn"></textarea>
-</div>
-<div class="admin-add-box">
-<label>Fisch — C$ (kotak Tata Cara Pembelian)</label>
-<textarea class="admin-field" id="descEditBuyGuide"></textarea>
-</div>
-<div class="admin-add-box">
-<label>Fisch — Joki Level (kotak deskripsi)</label>
-<textarea class="admin-field" id="descEditJokiLevel"></textarea>
-</div>
+<div class="admin-section-title">📝 Deskripsi Produk (Blox Fruit &amp; Fisch)</div>
+<div class="admin-joki-hint">Isi deskripsi yang sekarang tampil sudah dimasukkan di bawah. Edit langsung (boleh tag HTML dasar seperti &lt;strong&gt;, &lt;br&gt;, &lt;ul&gt;&lt;li&gt;), tekan <strong>🗑 Hapus</strong> untuk menyembunyikan permanen, atau <strong>↺ Bawaan</strong> untuk mengembalikan teks awal. Semua baru tersimpan setelah <strong>Terapkan Perubahan</strong>.</div>
+<div id="adminDescEditor"></div>
 </div>
 <div class="admin-panel-foot">
 <button class="admin-btn admin-btn-ghost" id="adminCancelBtn">Tutup Tanpa Simpan</button>
@@ -1953,32 +1939,97 @@ onValue(ref(db, 'fisch'), (snapshot) => {
    DESKRIPSI TIAP TAB — tersimpan di database (node: deskripsi)
    Kosong = pakai teks bawaan yang sudah ada di HTML.
    ========================================================= */
+const DESC_DELETED = '__hapus__';
 const descFieldMap = {
-  tradeInfo:     { targetId: 'descTradeInfo',  editId: 'descEditTradeInfo' },
-  jokiDescId:    { targetId: 'joki-desc-id',   editId: 'descEditJokiId' },
-  jokiDescEn:    { targetId: 'joki-desc-en',   editId: 'descEditJokiEn' },
-  buyGuide:      { targetId: 'descBuyGuide',   editId: 'descEditBuyGuide' },
-  jokiLevelDesc: { targetId: 'descJokiLevel',  editId: 'descEditJokiLevel' }
+  buahNotice:    { targetId: 'descBuahNotice', label: 'Blox Fruit — Buah (kotak info order)' },
+  tradeInfo:     { targetId: 'descTradeInfo',  label: 'Blox Fruit — Buah (kotak Trade Info)' },
+  jokiNotice:    { targetId: 'descJokiNotice', label: 'Blox Fruit — Joki (kotak info order)' },
+  jokiDescId:    { targetId: 'joki-desc-id',   label: 'Blox Fruit — Joki (deskripsi Indonesia)' },
+  jokiDescEn:    { targetId: 'joki-desc-en',   label: 'Blox Fruit — Joki (deskripsi English)' },
+  buyGuide:      { targetId: 'descBuyGuide',   label: 'Fisch — C$ (Tata Cara Pembelian)' },
+  jokiLevelDesc: { targetId: 'descJokiLevel',  label: 'Fisch — Joki Level (kotak deskripsi)' }
 };
+Object.keys(descFieldMap).forEach(k => { descFieldMap[k].editId = 'descEdit_' + k; });
 const defaultDesc = {};
 Object.keys(descFieldMap).forEach(key => {
   const el = document.getElementById(descFieldMap[key].targetId);
-  defaultDesc[key] = el ? el.innerHTML : '';
+  defaultDesc[key] = el ? el.innerHTML.trim() : '';
 });
 let descState = {};
+let descEditDeleted = {};
 function applyDeskripsi(data) {
   data = data || {};
   Object.keys(descFieldMap).forEach(key => {
     const el = document.getElementById(descFieldMap[key].targetId);
     if (!el) return;
-    el.innerHTML = data[key] ? data[key] : defaultDesc[key];
+    const v = data[key];
+    if (v === DESC_DELETED) { el.classList.add('desc-removed'); return; }
+    el.classList.remove('desc-removed');
+    el.innerHTML = (typeof v === 'string' && v) ? v : defaultDesc[key];
   });
+  const idDel = data.jokiDescId === DESC_DELETED, enDel = data.jokiDescEn === DESC_DELETED;
+  if (idDel !== enDel) {
+    const keep = idDel ? 'en' : 'id';
+    const lb = document.querySelector(`.joki-desc-lang-btn[onclick*="'${keep}'"]`);
+    if (lb) switchJokiDescLang(keep, lb);
+  }
+  const box = document.getElementById('descJokiBox');
+  if (box) box.classList.toggle('desc-removed', data.jokiDescId === DESC_DELETED && data.jokiDescEn === DESC_DELETED);
+}
+function setDescFieldUi(key) {
+  const wrap = document.getElementById('descWrap_' + key);
+  if (!wrap) return;
+  const del = !!descEditDeleted[key];
+  wrap.classList.toggle('is-deleted', del);
+  const ta = document.getElementById(descFieldMap[key].editId);
+  if (ta) ta.disabled = del;
+  const st = wrap.querySelector('.desc-status');
+  if (st) st.textContent = del ? 'DIHAPUS — tidak tampil di website' : 'Tampil di website';
 }
 function loadDescEditor() {
+  const host = document.getElementById('adminDescEditor');
+  if (!host) return;
+  host.innerHTML = '';
   Object.keys(descFieldMap).forEach(key => {
-    const ta = document.getElementById(descFieldMap[key].editId);
-    if (ta) ta.value = descState[key] || '';
+    const v = descState[key];
+    descEditDeleted[key] = v === DESC_DELETED;
+    const wrap = document.createElement('div'); wrap.className = 'admin-add-box desc-edit-box'; wrap.id = 'descWrap_' + key;
+    const head = document.createElement('div'); head.className = 'desc-edit-head';
+    const lab = document.createElement('label'); lab.textContent = descFieldMap[key].label;
+    const st = document.createElement('span'); st.className = 'desc-status';
+    const bDel = document.createElement('button'); bDel.type = 'button'; bDel.className = 'admin-mini-btn red'; bDel.textContent = '🗑 Hapus'; bDel.dataset.dact = 'del'; bDel.dataset.key = key;
+    const bRst = document.createElement('button'); bRst.type = 'button'; bRst.className = 'admin-mini-btn green'; bRst.textContent = '↺ Bawaan'; bRst.dataset.dact = 'reset'; bRst.dataset.key = key;
+    head.append(lab, st, bRst, bDel);
+    const ta = document.createElement('textarea'); ta.className = 'admin-field'; ta.id = descFieldMap[key].editId;
+    ta.value = (typeof v === 'string' && v && v !== DESC_DELETED) ? v : defaultDesc[key];
+    wrap.append(head, ta);
+    host.appendChild(wrap);
+    setDescFieldUi(key);
   });
+}
+document.getElementById('adminDescEditor').addEventListener('click', e => {
+  const b = e.target.closest('button[data-dact]');
+  if (!b) return;
+  const key = b.dataset.key;
+  if (b.dataset.dact === 'del') {
+    if (!confirm('Hapus deskripsi ini dari website secara permanen (setelah Terapkan Perubahan)?')) return;
+    descEditDeleted[key] = true;
+  } else {
+    descEditDeleted[key] = false;
+    document.getElementById(descFieldMap[key].editId).value = defaultDesc[key];
+  }
+  setDescFieldUi(key);
+});
+/* Nilai yang akan disimpan: null = pakai bawaan, DESC_DELETED = dihapus permanen, teks = hasil edit */
+function collectDescForSave() {
+  const out = {};
+  Object.keys(descFieldMap).forEach(key => {
+    if (descEditDeleted[key]) { out[key] = DESC_DELETED; return; }
+    const ta = document.getElementById(descFieldMap[key].editId);
+    const val = ta ? ta.value.trim() : '';
+    out[key] = !val ? DESC_DELETED : (val === defaultDesc[key] ? null : val);
+  });
+  return out;
 }
 onValue(ref(db, 'deskripsi'), (snapshot) => {
   descState = snapshot.val() || {};
@@ -2290,15 +2341,9 @@ function applyAdmin() {
   fischState = fischClean;
   renderFisch();
 
-  const descUpdates = {};
+  const descUpdates = collectDescForSave();
   let descChanged = false;
-  Object.keys(descFieldMap).forEach(key => {
-    const ta = document.getElementById(descFieldMap[key].editId);
-    const val = ta ? ta.value.trim() : '';
-    const prev = descState[key] || '';
-    if (val !== prev) descChanged = true;
-    descUpdates[key] = val || null;
-  });
+  Object.keys(descUpdates).forEach(k => { if ((descUpdates[k] || null) !== (descState[k] || null)) descChanged = true; });
   if (descChanged) changed++;
   descState = {};
   Object.keys(descUpdates).forEach(k => { if (descUpdates[k]) descState[k] = descUpdates[k]; });
