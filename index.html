@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SHOP HUHUSTOREID</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -47,7 +48,7 @@ radial-gradient(circle at 82% 20%, rgba(45,212,191,0.07), transparent 45%),
 
 
 /* NAVBAR */
-.navbar{position:sticky;top:0;z-index:200;background:rgba(5,10,35,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,132,0,0.3);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 30px rgba(0,0,0,0.5);transform:translateZ(0);will-change:transform}
+.navbar{position:sticky;top:0;z-index:200;background:rgba(5,10,35,0.91);border-bottom:1px solid rgba(255,132,0,0.3);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 30px rgba(0,0,0,0.5)}
 .sync-banner{display:none;position:sticky;top:0;z-index:199;background:#b91c1c;color:#fff;font-size:0.78rem;font-weight:700;text-align:center;padding:9px 14px;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 3px 14px rgba(0,0,0,0.4)}
 .sync-banner.show{display:flex}
 .sync-banner #syncBannerRetry{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.5);color:#fff;font-size:0.72rem;font-weight:800;padding:4px 10px;border-radius:20px;cursor:pointer}
@@ -73,7 +74,7 @@ box-shadow:0 20px 55px rgba(10,18,64,0.3),0 0 0 1px rgba(255,215,0,0.18) inset,0
 .hero-card::after{content:'';position:absolute;inset:0;border-radius:30px;box-shadow:0 0 0 1px rgba(255,215,0,0.12) inset;pointer-events:none}
 
 .hero h1{position:relative;display:inline-block;font-size:2.5rem;font-weight:900;background:linear-gradient(120deg,#ff8400,#ffb703,#ff5500,#ffd700,#ff8400);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px;text-transform:uppercase}
-.hero h1::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:135%;height:220%;background:radial-gradient(ellipse,rgba(255,140,0,0.35),transparent 70%);filter:blur(22px);z-index:-1}
+.hero h1::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150%;height:250%;background:radial-gradient(ellipse closest-side,rgba(255,140,0,0.3),rgba(255,140,0,0.16) 45%,rgba(255,140,0,0));z-index:-1;pointer-events:none}
 .hero-sub{position:relative;font-size:0.82rem;color:rgba(255,255,255,0.8);margin:8px 0;font-weight:800}
 .hero-pay{position:relative;display:inline-block;background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.4);border-radius:20px;padding:4px 14px;font-size:0.75rem;font-weight:800;color:#ffd700;margin-bottom:0}
 .heading-divider{width:90px;height:3px;margin:22px auto 18px;background:linear-gradient(90deg,transparent,#ff8400,#ffd700,#ff8400,transparent);border-radius:3px}
@@ -195,7 +196,7 @@ box-shadow:0 20px 55px rgba(10,18,64,0.3),0 0 0 1px rgba(255,215,0,0.18) inset,0
 
 .chat-dropdown{position:relative}
 .nav-wa{cursor:pointer;user-select:none}
-.dropdown-menu{position:absolute;top:calc(100% + 8px);right:0;background:linear-gradient(135deg,rgba(5,10,35,0.98),rgba(13,27,90,0.95));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,132,0,0.4);border-radius:16px;padding:8px;min-width:220px;box-shadow:0 8px 30px rgba(0,0,0,0.6),0 0 40px rgba(255,132,0,0.2);opacity:0;visibility:hidden;transform:translateY(-10px) scale(0.95);transition:opacity .3s cubic-bezier(0.34,1.56,0.64,1),transform .3s cubic-bezier(0.34,1.56,0.64,1),visibility .3s;z-index:250}
+.dropdown-menu{position:absolute;top:calc(100% + 8px);right:0;background:linear-gradient(135deg,#050a23,#0d1b5a);border:1px solid rgba(255,132,0,0.4);border-radius:16px;padding:8px;min-width:220px;box-shadow:0 8px 30px rgba(0,0,0,0.6),0 0 40px rgba(255,132,0,0.2);opacity:0;visibility:hidden;transform:translateY(-10px) scale(0.95);transition:opacity .3s cubic-bezier(0.34,1.56,0.64,1),transform .3s cubic-bezier(0.34,1.56,0.64,1),visibility .3s;z-index:250}
 .dropdown-menu.active{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 .dropdown-item{display:flex;align-items:center;gap:10px;padding:12px 14px;color:white;text-decoration:none;font-weight:800;font-size:0.85rem;border-radius:12px;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s;margin-bottom:4px;background:rgba(255,255,255,0.03);border:1px solid transparent}
 .dropdown-item:last-child{margin-bottom:0}
@@ -203,7 +204,7 @@ box-shadow:0 20px 55px rgba(10,18,64,0.3),0 0 0 1px rgba(255,215,0,0.18) inset,0
 .dropdown-icon{font-size:1.2rem;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:rgba(255,132,0,0.15);border-radius:8px;flex-shrink:0}
 
 /* MODAL BUAH */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);z-index:999;justify-content:center;align-items:center;padding:20px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:999;justify-content:center;align-items:center;padding:20px}
 .modal-overlay.active{display:flex}
 .modal{background:linear-gradient(135deg,#050e30,#0d1b5e);border:1px solid rgba(255,132,0,0.5);border-radius:24px;width:100%;max-width:340px;overflow:hidden;box-shadow:0 25px 70px rgba(255,100,0,0.3),0 0 100px rgba(255,132,0,0.1);animation:modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1)}
 @keyframes modalIn{from{opacity:0;transform:scale(0.8) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
@@ -297,7 +298,7 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 .admin-joki-hint{margin-bottom:8px;font-size:0.68rem;font-weight:700;color:rgba(20,25,45,0.45);line-height:1.5}
 
 /* TOAST notifikasi */
-.toast{position:fixed;left:50%;bottom:18px;z-index:3000;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:10px;background:#10b981;color:#fff;font-size:0.76rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 25px rgba(0,0,0,0.3)}
+.toast{position:fixed;left:50%;bottom:18px;z-index:3000;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:10px;background:#10b981;color:#fff;font-size:0.76rem;font-weight:800;width:max-content;line-height:1.5;text-align:center;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 25px rgba(0,0,0,0.3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.error{background:#ef4444}
 
@@ -312,7 +313,7 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 .admin-bg-opt input{width:14px;height:14px}
 
 /* ADMIN PANEL */
-.admin-overlay{display:none;position:fixed;inset:0;background:rgba(5,10,30,0.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1000;justify-content:center;align-items:center;padding:16px}
+.admin-overlay{display:none;position:fixed;inset:0;background:rgba(5,10,30,0.82);z-index:1000;justify-content:center;align-items:center;padding:16px}
 .admin-overlay.active{display:flex}
 .admin-login-box{background:#fff;border-radius:22px;padding:28px 26px;width:100%;max-width:340px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,0.35)}
 .admin-login-box h3{font-size:1.2rem;font-weight:900;color:#0a0f2e;margin-bottom:6px}
@@ -332,7 +333,7 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 .admin-panel-head h3{color:#fff;font-size:1rem;font-weight:800}
 .admin-close-x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.12);border:none;color:#fff;font-size:1.2rem;cursor:pointer}
 .admin-close-x:hover{background:rgba(239,68,68,0.5)}
-.admin-panel-body{padding:18px 20px;overflow-y:auto;flex:1;transform:translateZ(0);will-change:scroll-position}
+.admin-panel-body{padding:18px 20px;overflow-y:auto;flex:1;overscroll-behavior:contain}
 .admin-panel-foot{padding:14px 20px;background:#fff;border-top:1px solid rgba(20,25,45,0.08);display:flex;gap:10px}
 
 .admin-section{margin-bottom:26px}
@@ -373,19 +374,9 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 
 /* ===== RESPONSIVE: HP (<=480px) ===== */
 @media(max-width:480px){
-.navbar{padding:9px 12px}
-.nav-logo{gap:6px}
-.nav-logo img{width:32px;height:32px}
-.nav-logo span{font-size:0.82rem}
-.chat-dropdown>div{gap:5px}
-.nav-wa{padding:7px 10px;font-size:0.7rem}
-.navbar-testi-label{display:none}
 .fruit-grid{grid-template-columns:repeat(3,1fr);gap:7px}
 .akun-grid{grid-template-columns:1fr}
 .joki-grid{grid-template-columns:1fr}
-.hero{padding:22px 14px 12px}
-.hero-card{padding:24px 16px 20px}
-.hero h1{font-size:1.6rem}
 .fruit-img-wrap{width:58px;height:58px}
 .admin-row-thumb{width:26px;height:26px}
 .admin-row-name{font-size:0.8rem}
@@ -393,10 +384,6 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 
 /* ===== RESPONSIVE: HP LAYAR SANGAT KECIL / SERI BAWAH (<=360px) ===== */
 @media(max-width:360px){
-.nav-logo span{font-size:0.74rem}
-.nav-wa{padding:6px 9px;font-size:0.66rem}
-.hero h1{font-size:1.4rem}
-.hero-card{padding:20px 14px 18px}
 .fruit-grid{gap:6px}
 .fruit-img-wrap{width:50px;height:50px}
 .fruit-name{font-size:0.68rem}
@@ -406,6 +393,47 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 .admin-panel-head{padding:12px 16px}
 .admin-row{padding:9px 10px 10px}
 }
+/* ===== Kerapian kartu buah & jasa joki ===== */
+.fruit-card{display:flex;flex-direction:column;align-items:center;min-width:0}
+.fruit-img-wrap{flex-shrink:0}
+.fruit-name{flex:1 0 auto;width:100%;line-height:1.35;overflow-wrap:anywhere}
+.fruit-price{white-space:nowrap;line-height:1.4}
+.stock-tag{white-space:nowrap}
+.joki-card{display:flex;flex-direction:column;min-width:0}
+.joki-card-header h3{overflow-wrap:anywhere;line-height:1.35}
+.joki-card-body{flex:1;display:flex;flex-direction:column}
+.joki-card-body .joki-items-wrap{margin-bottom:10px}
+.joki-card-body .order-btn{margin-top:auto}
+.joki-item{gap:10px}
+.joki-item .name{flex:1 1 auto;min-width:0;line-height:1.4;overflow-wrap:anywhere}
+.joki-item .price{flex:0 0 auto;max-width:52%;white-space:normal;text-align:right;line-height:1.4;margin-left:0}
+
+/* ===== HP: proporsi mengikuti tampilan acuan (lebar 600px), mengecil rapi di layar sempit ===== */
+@media(max-width:600px){
+.navbar{padding:clamp(7px,1.67vw,10px) clamp(8px,2.67vw,16px);gap:6px}
+.nav-logo{gap:clamp(5px,1.67vw,10px);min-width:0}
+.nav-logo img{width:clamp(28px,6.33vw,38px);height:clamp(28px,6.33vw,38px);flex-shrink:0}
+.nav-logo span{font-size:clamp(11px,2.67vw,16px);letter-spacing:clamp(.2px,.17vw,1px);white-space:nowrap}
+.chat-dropdown{flex-shrink:0}
+.chat-dropdown>div{gap:clamp(4px,1.33vw,8px)!important}
+.navbar-testi-label{font-size:clamp(7.5px,1.87vw,11.2px)!important}
+.nav-wa{padding:clamp(6px,1.33vw,8px) clamp(7px,2.33vw,14px);font-size:clamp(9px,2.13vw,12.8px);white-space:nowrap}
+.hero{padding:clamp(16px,4.33vw,26px) clamp(10px,2.67vw,16px) clamp(10px,2.33vw,14px)}
+.hero-card{padding:clamp(22px,5vw,30px) clamp(12px,3.67vw,22px) clamp(18px,4.33vw,26px);border-radius:clamp(22px,5vw,30px)}
+.hero-card::after{border-radius:inherit}
+.hero h1{font-size:clamp(21px,5.07vw,30.4px);letter-spacing:clamp(2px,.5vw,3px)}
+.hero-sub{font-size:clamp(10px,2.19vw,13.1px)}
+.hero-pay{font-size:clamp(9.5px,2vw,12px)}
+.heading-divider{margin:clamp(16px,3.67vw,22px) auto clamp(14px,3vw,18px)}
+.heading{padding:clamp(10px,2vw,12px) clamp(14px,4.33vw,26px)}
+.heading p{font-size:clamp(11.5px,2.35vw,14.1px)}
+.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,18px)}
+.home-card{padding:clamp(20px,5vw,30px) clamp(8px,3.33vw,20px);border-radius:clamp(18px,3.67vw,22px)}
+.home-card-img{width:clamp(64px,14.67vw,88px);height:clamp(64px,14.67vw,88px);border-radius:clamp(16px,3.67vw,22px);margin-bottom:clamp(10px,2.33vw,14px)}
+.home-card h3{font-size:clamp(13px,2.8vw,16.8px)}
+}
+/* Layar sentuh: kartu tidak "nyangkut" terangkat setelah disentuh */
+@media(hover:none){.fruit-card:hover,.joki-card:hover,.home-card:hover,.back-btn:hover{transform:none}.home-card:hover .home-card-img{transform:none}}
 </style>
 </head>
 <body class="home-mode">
@@ -821,7 +849,7 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 <div class="admin-overlay" id="adminPanel">
 <div class="admin-panel-box">
 <div class="admin-panel-head">
-<h3>🛠️ Panel Admin — Edit Toko</h3>
+<h3>🛠️ Panel Admin — Edit Toko <small style="font-size:0.6rem;font-weight:700;opacity:0.65;white-space:nowrap">v23.12</small></h3>
 <div style="display:flex;gap:7px">
 <button class="admin-close-x" id="adminLogoutBtn" title="Logout">🔒</button>
 <button class="admin-close-x" id="adminCloseBtn">×</button>
@@ -1087,6 +1115,7 @@ function dbErr(name) {
     failedNodes.add(name);
     updateSyncBanner();
     try { showToast('⚠️ Gagal membaca data "' + name + '" dari server', true); } catch (_) {}
+    try { refreshAdminEditors(); } catch (_) {}
   };
 }
 
@@ -1097,7 +1126,7 @@ setPersistence(auth, browserLocalPersistence).catch(() => {});
 
 /* ---------- TOAST ---------- */
 let toastTimer;
-function showToast(msg, isError = false) {
+function showToast(msg, isError = false, ms = 3200) {
   const t = document.getElementById('toast');
   if (!t) return;
   t.textContent = msg;
@@ -1105,76 +1134,93 @@ function showToast(msg, isError = false) {
   t.offsetHeight;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  toastTimer = setTimeout(() => t.classList.remove('show'), ms);
 }
 
 /* =========================================================
    STOK & HARGA BUAH (node: stok, harga)
    ========================================================= */
-const stockState = {};
 let lastStock = null;
 let lastPrice = null;
 
-function initStockStateFromDOM() {
-  document.querySelectorAll('#adminBody .admin-row').forEach(row => {
-    const id = row.dataset.id;
-    if (!id) return;
-    const activeBtn = row.querySelector('.toggle-btn.active');
-    if (activeBtn) stockState[id] = activeBtn.classList.contains('ready-btn') ? 'ready' : 'sold';
-  });
+/* Tampilan kartu selalu mengikuti data server; kalau belum pernah disimpan,
+   pakai nilai bawaan kartu. Editan admin yang belum disimpan TIDAK ditimpa. */
+function captureCardDefault(card) {
+  const tag = card.querySelector('.stock-tag');
+  card.dataset.defSold = card.classList.contains('sold-card') ? '1' : '';
+  card.dataset.defTag = tag ? tag.textContent : 'READY';
+  card.dataset.defPrice = card.dataset.price || '';
 }
-initStockStateFromDOM();
+document.querySelectorAll('#tab-buah .fruit-card[data-fruit-id]').forEach(captureCardDefault);
 
-function applyStockData(data) {
-  if (!data) return;
-  Object.keys(data).forEach(id => {
-    const { status, qty } = data[id];
-    stockState[id] = status;
-    const card = document.querySelector(`#tab-buah .fruit-card[data-fruit-id="${id}"]`);
-    if (!card) return;
+function fruitRows() { return Array.from(document.querySelectorAll('#adminBody .admin-row[data-id]')); }
+function readRow(row) {
+  const sold = row.querySelector('.sold-btn');
+  const qty = row.querySelector('.admin-qty input');
+  const price = row.querySelector('.admin-price input');
+  return {
+    status: sold && sold.classList.contains('active') ? 'sold' : 'ready',
+    qty: qty ? (parseInt(qty.value) || 0) : 0,
+    price: price ? price.value.trim() : ''
+  };
+}
+function writeRow(row, v) {
+  const ready = row.querySelector('.ready-btn');
+  const sold = row.querySelector('.sold-btn');
+  if (ready && sold) { ready.classList.toggle('active', v.status !== 'sold'); sold.classList.toggle('active', v.status === 'sold'); }
+  const qty = row.querySelector('.admin-qty input');
+  if (qty) qty.value = v.qty;
+  const price = row.querySelector('.admin-price input');
+  if (price) price.value = v.price;
+}
+function savedRow(row) {
+  const id = row.dataset.id;
+  const def = JSON.parse(row.dataset.def);
+  const s = lastStock && lastStock[id];
+  return {
+    status: s && s.status ? s.status : def.status,
+    qty: s ? (parseInt(s.qty) || 0) : def.qty,
+    price: (lastPrice && lastPrice[id]) || def.price
+  };
+}
+function syncAdminRow(row, force) {
+  if (!row.dataset.def) { row.dataset.def = JSON.stringify(readRow(row)); row.dataset.base = row.dataset.def; }
+  const dirty = JSON.stringify(readRow(row)) !== row.dataset.base;
+  if (dirty && !force) return;
+  writeRow(row, savedRow(row));
+  row.dataset.base = JSON.stringify(readRow(row));
+}
+function syncAdminRows(force) { fruitRows().forEach(r => syncAdminRow(r, force)); }
+syncAdminRows(false);
+
+function renderFruitState() {
+  document.querySelectorAll('#tab-buah .fruit-card[data-fruit-id]').forEach(card => {
+    const id = card.dataset.fruitId;
     const tag = card.querySelector('.stock-tag');
-    if (status === 'sold') {
-      card.classList.add('sold-card');
-      tag.className = 'stock-tag sold';
-      tag.textContent = 'SOLD';
-    } else {
-      card.classList.remove('sold-card');
-      tag.className = 'stock-tag ready';
-      tag.textContent = qty > 0 ? `READY(${qty})` : 'READY';
-    }
-    const qtyInput = document.getElementById('qty-' + id);
-    if (qtyInput && qty !== undefined) qtyInput.value = qty;
+    const s = lastStock && lastStock[id];
+    const sold = s ? s.status === 'sold' : card.dataset.defSold === '1';
+    const text = s ? (sold ? 'SOLD' : (s.qty > 0 ? `READY(${s.qty})` : 'READY')) : card.dataset.defTag;
+    card.classList.toggle('sold-card', sold);
+    tag.className = 'stock-tag ' + (sold ? 'sold' : 'ready');
+    tag.textContent = text;
+    const price = (lastPrice && lastPrice[id]) || card.dataset.defPrice;
+    card.dataset.price = price;
+    const priceEl = card.querySelector('.fruit-price');
+    if (priceEl) priceEl.textContent = price;
   });
   bindFruitCards();
-  syncAdminPanel();
 }
 onValue(ref(db, 'stok'), (snapshot) => {
-  const data = snapshot.val();
-  lastStock = data;
+  lastStock = snapshot.val();
   dbLoaded.stok = true; markLoaded('stok');
-  if (data) applyStockData(data);
+  renderFruitState();
+  syncAdminRows(false);
 }, dbErr('stok'));
-
-function applyPriceData(data) {
-  if (!data) return;
-  Object.keys(data).forEach(id => {
-    const price = data[id];
-    if (!price) return;
-    const card = document.querySelector(`#tab-buah .fruit-card[data-fruit-id="${id}"]`);
-    if (card) {
-      card.dataset.price = price;
-      const priceEl = card.querySelector('.fruit-price');
-      if (priceEl) priceEl.textContent = price;
-    }
-    const priceInput = document.getElementById('price-' + id);
-    if (priceInput) priceInput.value = price;
-  });
-}
 onValue(ref(db, 'harga'), (snapshot) => {
-  const data = snapshot.val();
-  lastPrice = data;
+  lastPrice = snapshot.val();
   dbLoaded.harga = true; markLoaded('harga');
-  if (data) applyPriceData(data);
+  renderFruitState();
+  syncAdminRows(false);
 }, dbErr('harga'));
 
 function bindFruitCards() {
@@ -1206,7 +1252,7 @@ function buildFruitCard(id, p) {
   card.dataset.price = p.price;
   card.dataset.img = p.img;
   const wrap = document.createElement('div'); wrap.className = 'fruit-img-wrap';
-  const img = document.createElement('img'); img.src = p.img; img.alt = p.name; img.loading = 'lazy';
+  const img = document.createElement('img'); img.src = p.img; img.alt = p.name; img.loading = 'lazy'; img.decoding = 'async';
   wrap.appendChild(img);
   const nm = document.createElement('div'); nm.className = 'fruit-name'; nm.textContent = p.name;
   const pr = document.createElement('div'); pr.className = 'fruit-price'; pr.textContent = p.price;
@@ -1214,6 +1260,7 @@ function buildFruitCard(id, p) {
   const tag = document.createElement('span'); tag.className = 'stock-tag ready';
   tag.textContent = qty > 0 ? `READY(${qty})` : 'READY';
   card.append(wrap, nm, pr, tag);
+  captureCardDefault(card);
   return card;
 }
 
@@ -1254,7 +1301,7 @@ function renderCustomProducts(data) {
   if (!grid || !adminHost) return;
 
   document.querySelectorAll('#tab-buah .fruit-card[data-custom="1"]').forEach(c => {
-    if (!produkData[c.dataset.fruitId]) { delete stockState[c.dataset.fruitId]; c.remove(); }
+    if (!produkData[c.dataset.fruitId]) c.remove();
   });
   adminHost.querySelectorAll('.admin-row[data-custom="1"]').forEach(r => {
     if (!produkData[r.dataset.id]) r.remove();
@@ -1268,21 +1315,21 @@ function renderCustomProducts(data) {
       if (!document.querySelector(`#tab-buah .fruit-card[data-fruit-id="${id}"]`)) grid.appendChild(buildFruitCard(id, p));
       if (!adminHost.querySelector(`.admin-row[data-id="${id}"]`)) {
         const defaultHost = document.getElementById(p.kat === 'skin' ? 'adminSkinRows' : 'adminFruitRows') || adminHost;
-        defaultHost.appendChild(buildFruitAdminRow(id, p));
-        if (stockState[id] === undefined) stockState[id] = 'ready';
+        const row = buildFruitAdminRow(id, p);
+        defaultHost.appendChild(row);
+        syncAdminRow(row, false);
       }
     });
 
-  bindFruitCards();
-  if (lastStock) applyStockData(lastStock);
-  if (lastPrice) applyPriceData(lastPrice);
-  syncAdminPanel();
+  renderFruitState();
+  syncAdminRows(false);
   applyLayout();
   reconcileLayoutEditor();
 }
 onValue(ref(db, 'produk'), (snapshot) => {
   dbLoaded.produk = true; markLoaded('produk');
   renderCustomProducts(snapshot.val());
+  refreshAdminEditors();
 }, dbErr('produk'));
 
 /* ---------- Upload gambar produk: resize + hapus background otomatis ----------
@@ -1367,6 +1414,11 @@ function removeBackground(canvas, tol) {
   ctx.putImageData(img, 0, 0);
   return true;
 }
+function hasTransparency(canvas) {
+  const d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true;
+  return false;
+}
 function processImage(im, maxSide, removeBg, tol) {
   let side = maxSide, out = '', removed = false;
   for (let attempt = 0; attempt < 4; attempt++) {
@@ -1376,7 +1428,7 @@ function processImage(im, maxSide, removeBg, tol) {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     c.getContext('2d').drawImage(im, 0, 0, w, h);
     removed = removeBg ? removeBackground(c, tol) : false;
-    out = removed ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.72);
+    out = (removed || hasTransparency(c)) ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.72);
     if (out.length < 250000) break;
     side = Math.round(side * 0.75);
   }
@@ -1455,19 +1507,20 @@ function processImage(im, maxSide, removeBg, tol) {
     const kat = document.getElementById('newFruitKat');
     addBtn.disabled = true;
     try {
-      await Promise.all([
-        set(ref(db, 'produk/' + id), { name, price, img, qty, kat: (kat && kat.value === 'skin') ? 'skin' : 'fruit', createdAt: Date.now() }),
-        set(ref(db, 'stok/' + id), { status: 'ready', qty }),
-        set(ref(db, 'harga/' + id), price)
-      ]);
+      await withSlowWarning(update(ref(db), {
+        ['produk/' + id]: { name, price, img, qty, kat: (kat && kat.value === 'skin') ? 'skin' : 'fruit', createdAt: Date.now() },
+        ['stok/' + id]: { status: 'ready', qty },
+        ['harga/' + id]: price
+      }));
       document.getElementById('newFruitName').value = '';
       document.getElementById('newFruitPrice').value = '';
       document.getElementById('newFruitQty').value = '1';
       fileInput.value = ''; if (urlInput) urlInput.value = '';
       clearPending();
-      showToast(`✅ Produk "${name}" ditambahkan`);
+      if (img.indexOf('data:') === 0) showToast(`✅ Produk "${name}" tersimpan permanen`);
+      else showToast(`✅ "${name}" tersimpan, tapi gambar masih link. Upload dari galeri agar permanen.`, false, 7000);
     } catch (e) {
-      showToast('⚠️ Gagal simpan ke server, cek koneksi!', true);
+      showToast(saveErrorText(e, 'Gagal menambah produk'), true, 7000);
     } finally {
       addBtn.disabled = false;
     }
@@ -1478,9 +1531,9 @@ function deleteProduct(id) {
   const p = produkData[id];
   if (!p) return;
   if (!confirm(`Hapus produk "${p.name}" dari toko?`)) return;
-  Promise.all([set(ref(db, 'produk/' + id), null), set(ref(db, 'stok/' + id), null), set(ref(db, 'harga/' + id), null)])
-    .then(() => showToast(`🗑 Produk "${p.name}" dihapus`))
-    .catch(() => showToast('⚠️ Gagal menghapus, cek koneksi!', true));
+  withSlowWarning(update(ref(db), { ['produk/' + id]: null, ['stok/' + id]: null, ['harga/' + id]: null }))
+    .then(() => showToast(`🗑 Produk "${p.name}" dihapus permanen`))
+    .catch(e => showToast(saveErrorText(e, 'Gagal menghapus'), true, 7000));
 }
 
 /* =========================================================
@@ -1488,22 +1541,32 @@ function deleteProduct(id) {
    Id buah yang dihapus disimpan di node 'buah_hapus'
    sehingga hilang di semua pengunjung, bukan hanya di admin.
    ========================================================= */
+const removedBuiltin = new Map();
 function removeBuiltinFruit(id) {
-  delete stockState[id];
+  if (removedBuiltin.has(id)) return false;
   const card = document.querySelector(`#tab-buah .fruit-card[data-fruit-id="${id}"]:not([data-custom])`);
-  if (card) card.remove();
   const row = document.querySelector(`#adminBody .admin-row[data-id="${id}"]:not([data-custom])`);
+  if (!card && !row) return false;
+  removedBuiltin.set(id, { card, row });
+  if (card) card.remove();
   if (row) row.remove();
-  applyLayout();
-  reconcileLayoutEditor();
+  return true;
+}
+function restoreBuiltinFruit(id) {
+  const item = removedBuiltin.get(id);
+  removedBuiltin.delete(id);
+  const grid = document.querySelector('#tab-buah .fruit-grid');
+  const host = document.getElementById('adminFruitRows');
+  if (item.card && grid) grid.appendChild(item.card);
+  if (item.row && host) host.appendChild(item.row);
 }
 function deleteBuiltinFruit(id) {
   const card = document.querySelector(`#tab-buah .fruit-card[data-fruit-id="${id}"]`);
   const name = card ? card.dataset.name : id;
   if (!confirm(`Hapus buah "${name}" dari toko?`)) return;
-  Promise.all([set(ref(db, 'buah_hapus/' + id), true), set(ref(db, 'stok/' + id), null), set(ref(db, 'harga/' + id), null)])
-    .then(() => showToast(`🗑 Buah "${name}" dihapus`))
-    .catch(() => showToast('⚠️ Gagal menghapus, cek koneksi!', true));
+  withSlowWarning(update(ref(db), { ['buah_hapus/' + id]: true, ['stok/' + id]: null, ['harga/' + id]: null }))
+    .then(() => showToast(`🗑 Buah "${name}" dihapus permanen`))
+    .catch(e => showToast(saveErrorText(e, 'Gagal menghapus'), true, 7000));
 }
 (function setupBuiltinRows() {
   document.querySelectorAll('#adminBody .admin-row:not([data-custom])').forEach(row => {
@@ -1523,9 +1586,13 @@ function deleteBuiltinFruit(id) {
 })();
 onValue(ref(db, 'buah_hapus'), (snapshot) => {
   failedNodes.delete('buah_hapus'); updateSyncBanner();
-  const data = snapshot.val();
-  if (!data) return;
+  const data = snapshot.val() || {};
+  Array.from(removedBuiltin.keys()).forEach(id => { if (!data[id]) restoreBuiltinFruit(id); });
   Object.keys(data).forEach(removeBuiltinFruit);
+  renderFruitState();
+  syncAdminRows(false);
+  applyLayout();
+  reconcileLayoutEditor();
 }, dbErr('buah_hapus'));
 
 /* =========================================================
@@ -1636,6 +1703,13 @@ const DEFAULT_JOKI = [
 {name:"Full Leviathan Gear",price:"Rp35.000"}
 ]}
 ];
+
+/* Editor admin hanya dibangun dari data yang SUDAH diterima dari server. */
+function nodeReady(...names) { return names.every(n => dbLoaded[n]); }
+function waitBox(...names) {
+  const failed = names.some(n => failedNodes.has(n));
+  return '<div class="admin-empty-hint">' + (failed ? '❌ Gagal memuat data. Cek Rules Firebase lalu muat ulang halaman.' : '⏳ Memuat data tersimpan dari server…') + '</div>';
+}
 
 function normalizeJoki(cats) {
   return toArr(cats).map(c => ({
@@ -1758,7 +1832,12 @@ function renderJokiEditor(focus) {
     if (t) t.focus();
   }
 }
-function loadJokiEditor() { jokiEdit = cloneObj(jokiState); renderJokiEditor(); }
+let jokiBase = null;
+function loadJokiEditor() {
+  const host = document.getElementById('adminJokiEditor');
+  if (!nodeReady('joki')) { jokiBase = null; jokiEdit = []; if (host) host.innerHTML = waitBox('joki'); return; }
+  jokiEdit = cloneObj(jokiState); renderJokiEditor(); jokiBase = JSON.stringify(collectJokiForSave());
+}
 (function initJokiEditor() {
   const host = document.getElementById('adminJokiEditor');
   if (!host) return;
@@ -1782,9 +1861,9 @@ function loadJokiEditor() { jokiEdit = cloneObj(jokiState); renderJokiEditor(); 
     }
   });
 })();
-function collectJokiForSave() {
+function cleanJoki(cats) {
   const out = [];
-  jokiEdit.forEach(cat => {
+  cats.forEach(cat => {
     const items = (cat.items || []).map(i => ({ name: String(i.name || '').trim(), price: String(i.price || '').trim() })).filter(i => i.name);
     const title = String(cat.title || '').trim();
     if (!title && !items.length) return;
@@ -1792,12 +1871,13 @@ function collectJokiForSave() {
   });
   return out;
 }
+function collectJokiForSave() { return cleanJoki(jokiEdit); }
 onValue(ref(db, 'joki'), (snapshot) => {
   const data = snapshot.val();
   dbLoaded.joki = true; markLoaded('joki');
   jokiState = data ? normalizeJoki(data.categories) : cloneObj(DEFAULT_JOKI);
   renderJokiSections();
-  if (!panelIsOpen()) loadJokiEditor();
+  refreshAdminEditors();
 }, dbErr('joki'));
 
 /* =========================================================
@@ -1827,7 +1907,8 @@ const DEFAULT_JOKILEVEL = {
   ]
 };
 function normalizeSimpleJoki(obj, fallback) {
-  if (!obj || !obj.rows) return cloneObj(fallback);
+  /* rows yang dikosongkan tidak disimpan Firebase: tetap kosong, jangan kembali ke bawaan */
+  if (!obj) return cloneObj(fallback);
   return {
     title: String(obj.title || fallback.title),
     orderLabel: String(obj.orderLabel || obj.title || fallback.orderLabel),
@@ -1845,6 +1926,7 @@ function renderSimpleJokiCard(containerId, dataObj, icon) {
   const c = dataObj;
   const card = document.createElement('div'); card.className = 'joki-card';
   const rows = c.rows || [];
+  if (!rows.length) return;
   const rowsHtml = rows.map(r => `<div class="joki-item"><span class="name">${escapeHtml(r.name)}</span><span class="price">${escapeHtml(r.price)}</span></div>`).join('');
   const scrollCls = rows.length > 8 ? ' joki-items-wrap--scroll' : '';
   card.innerHTML = `<div class="joki-card-header"><span style="font-size:1.3rem">${icon}</span><h3>${escapeHtml(c.title)}</h3><span class="joki-card-count">${rows.length}</span></div><div class="joki-card-body"><div class="joki-items-wrap${scrollCls}">${rowsHtml}</div>${c.note ? `<div class="joki-note">${escapeHtml(c.note)}</div>` : ''}<button type="button" class="order-btn">💬 Pilih &amp; Order</button></div>`;
@@ -1884,10 +1966,18 @@ function renderSimpleFischEditor(key) {
   addBtn.style.cssText = 'width:100%;min-height:36px;margin-top:4px';
   host.appendChild(addBtn);
 }
+let fischBase = null;
 function loadFischEditor() {
+  if (!nodeReady('fisch')) {
+    fischBase = null;
+    ['adminCashEditor', 'adminJokiLevelEditor'].forEach(h => { const el = document.getElementById(h); if (el) el.innerHTML = waitBox('fisch'); });
+    return;
+  }
   fischEdit = { cash: cloneObj(fischState.cash), jokiLevel: cloneObj(fischState.jokiLevel) };
   renderSimpleFischEditor('cash');
   renderSimpleFischEditor('jokiLevel');
+  const c = collectFischForSave();
+  fischBase = { cash: JSON.stringify(c.cash), jokiLevel: JSON.stringify(c.jokiLevel) };
 }
 (function initFischEditor() {
   ['adminCashEditor', 'adminJokiLevelEditor'].forEach(hostId => {
@@ -1913,17 +2003,15 @@ function loadFischEditor() {
     });
   });
 })();
-function collectFischForSave() {
-  const clean = (key, fallbackTitle) => {
-    const d = fischEdit[key];
-    const rows = (d.rows || []).map(r => ({ name: String(r.name || '').trim(), price: String(r.price || '').trim() })).filter(r => r.name);
-    const title = String(d.title || '').trim() || fallbackTitle;
-    const orderLabel = String(d.orderLabel || '').trim() || title;
-    const note = String(d.note || '').trim();
-    return { title, orderLabel, note, rows };
-  };
-  return { cash: clean('cash', 'C$ CASH'), jokiLevel: clean('jokiLevel', 'JOKI LEVEL') };
+function cleanSimple(d, fallbackTitle) {
+  const rows = (d.rows || []).map(r => ({ name: String(r.name || '').trim(), price: String(r.price || '').trim() })).filter(r => r.name);
+  const title = String(d.title || '').trim() || fallbackTitle;
+  const orderLabel = String(d.orderLabel || '').trim() || title;
+  const note = String(d.note || '').trim();
+  return { title, orderLabel, note, rows };
 }
+function cleanFisch(src) { return { cash: cleanSimple(src.cash, 'C$ CASH'), jokiLevel: cleanSimple(src.jokiLevel, 'JOKI LEVEL') }; }
+function collectFischForSave() { return cleanFisch(fischEdit); }
 onValue(ref(db, 'fisch'), (snapshot) => {
   const data = snapshot.val() || {};
   dbLoaded.fisch = true; markLoaded('fisch');
@@ -1932,7 +2020,7 @@ onValue(ref(db, 'fisch'), (snapshot) => {
     jokiLevel: normalizeSimpleJoki(data.jokiLevel, DEFAULT_JOKILEVEL)
   };
   renderFisch();
-  if (!panelIsOpen()) loadFischEditor();
+  refreshAdminEditors();
 }, dbErr('fisch'));
 
 /* =========================================================
@@ -1986,9 +2074,11 @@ function setDescFieldUi(key) {
   const st = wrap.querySelector('.desc-status');
   if (st) st.textContent = del ? 'DIHAPUS — tidak tampil di website' : 'Tampil di website';
 }
+let descBase = null;
 function loadDescEditor() {
   const host = document.getElementById('adminDescEditor');
   if (!host) return;
+  if (!nodeReady('deskripsi')) { descBase = null; host.innerHTML = waitBox('deskripsi'); return; }
   host.innerHTML = '';
   Object.keys(descFieldMap).forEach(key => {
     const v = descState[key];
@@ -2006,6 +2096,7 @@ function loadDescEditor() {
     host.appendChild(wrap);
     setDescFieldUi(key);
   });
+  descBase = collectDescForSave();
 }
 document.getElementById('adminDescEditor').addEventListener('click', e => {
   const b = e.target.closest('button[data-dact]');
@@ -2035,7 +2126,7 @@ onValue(ref(db, 'deskripsi'), (snapshot) => {
   descState = snapshot.val() || {};
   dbLoaded.deskripsi = true; markLoaded('deskripsi');
   applyDeskripsi(descState);
-  if (!panelIsOpen()) loadDescEditor();
+  refreshAdminEditors();
 }, dbErr('deskripsi'));
 
 /* =========================================================
@@ -2093,9 +2184,16 @@ function applyAdminStockGrouping(order) {
   });
   if (emptyHint) emptyHint.hidden = ord.skin.length > 0;
 }
+let layoutReady = false;
+let layoutDirty = false;
 function renderLayoutEditor() {
   const cols = layoutCols();
   const bar = document.getElementById('layoutBar');
+  if (!layoutReady) {
+    ['layoutFruit', 'layoutSkin'].forEach(h => { const el = document.getElementById(h); el.style.gridTemplateColumns = '1fr'; el.innerHTML = waitBox('susunan', 'produk'); });
+    bar.hidden = true;
+    return;
+  }
   [['fruit', 'layoutFruit'], ['skin', 'layoutSkin']].forEach(([g, hostId]) => {
     const host = document.getElementById(hostId);
     host.innerHTML = '';
@@ -2129,7 +2227,11 @@ function renderLayoutEditor() {
   document.getElementById('layoutBarGroup').textContent = g === 'fruit' ? '⇄ Ke SKIN FRUIT' : '⇄ Ke FRUIT';
   bar.hidden = false;
 }
-function loadLayoutEditor() { layoutEdit = computeLayout(layoutState); layoutSel = null; renderLayoutEditor(); }
+function loadLayoutEditor() {
+  layoutReady = nodeReady('susunan', 'produk');
+  layoutDirty = false;
+  layoutEdit = computeLayout(layoutState); layoutSel = null; renderLayoutEditor();
+}
 function reconcileLayoutEditor() {
   const exist = new Set(Array.from(document.querySelectorAll('#tab-buah .fruit-card[data-fruit-id]')).map(c => c.dataset.fruitId));
   ['fruit', 'skin'].forEach(g => { layoutEdit[g] = layoutEdit[g].filter(id => exist.has(id)); });
@@ -2152,6 +2254,7 @@ function moveLayoutItem(action) {
   else if (action === 'down') { if (idx + cols <= list.length - 1) place(idx + cols); }
   else if (action === 'group') { list.splice(idx, 1); layoutEdit[g === 'fruit' ? 'skin' : 'fruit'].push(layoutSel); }
   else if (action === 'done') { layoutSel = null; }
+  if (action !== 'done') layoutDirty = true;
   renderLayoutEditor();
   if (layoutSel) { const t = document.querySelector(`.layout-tile[data-id="${layoutSel}"]`); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest' }); }
 }
@@ -2173,15 +2276,31 @@ onValue(ref(db, 'susunan'), (snapshot) => {
   dbLoaded.susunan = true; markLoaded('susunan');
   layoutState = snapshot.val() || null;
   applyLayout();
-  if (!panelIsOpen()) loadLayoutEditor();
+  refreshAdminEditors();
 }, dbErr('susunan'));
 
 applyLayout();
-loadLayoutEditor();
 renderJokiSections();
-loadJokiEditor();
 renderFisch();
-loadFischEditor();
+
+/* Data server datang saat panel terbuka: segarkan editor yang BELUM diubah admin. */
+function refreshAdminEditors() {
+  if (!panelIsOpen()) return;
+  if (jokiBase === null || (JSON.stringify(collectJokiForSave()) === jokiBase && JSON.stringify(cleanJoki(jokiState)) !== jokiBase)) loadJokiEditor();
+  if (fischBase === null) loadFischEditor();
+  else {
+    const now = collectFischForSave(), srv = cleanFisch(fischState);
+    const clean = ['cash', 'jokiLevel'].every(k => JSON.stringify(now[k]) === fischBase[k]);
+    if (clean && ['cash', 'jokiLevel'].some(k => JSON.stringify(srv[k]) !== fischBase[k])) loadFischEditor();
+  }
+  if (descBase === null) loadDescEditor();
+  else {
+    const now = collectDescForSave();
+    const clean = Object.keys(now).every(k => now[k] === descBase[k]);
+    if (clean && Object.keys(now).some(k => (descState[k] || null) !== descBase[k])) loadDescEditor();
+  }
+  if (!layoutDirty) { const sel = layoutSel; loadLayoutEditor(); if (sel) { layoutSel = sel; renderLayoutEditor(); } }
+}
 
 /* =========================================================
    LOGIN ADMIN (Google, dibatasi 1 akun email)
@@ -2246,8 +2365,11 @@ onAuthStateChanged(auth, async (user) => {
 });
 getRedirectResult(auth).then(r => { if (r && r.user) pendingOpenPanel = true; }).catch(() => {});
 
+let panelSession = 0;
 function openAdminPanel() {
-  syncAdminPanel();
+  panelSession++;
+  syncAdminRows(true);
+  jokiBase = null; fischBase = null; descBase = null; layoutReady = false; layoutDirty = false;
   document.getElementById('adminPanel').classList.add('active');
   document.body.style.overflow = 'hidden';
   /* Bangun editor joki/layout/fisch/deskripsi (ratusan elemen) SETELAH panel
@@ -2264,105 +2386,104 @@ function closeAdminPanelFn() {
   document.getElementById('adminPanel').classList.remove('active');
   document.body.style.overflow = '';
 }
-function syncAdminPanel() {
-  Object.keys(stockState).forEach(id => {
-    const row = document.querySelector(`#adminBody .admin-row[data-id="${id}"]`);
-    if (!row) return;
-    const readyBtn = row.querySelector('.ready-btn');
-    const soldBtn = row.querySelector('.sold-btn');
-    if (!readyBtn || !soldBtn) return;
-    if (stockState[id] === 'ready') { readyBtn.classList.add('active'); soldBtn.classList.remove('active'); }
-    else { readyBtn.classList.remove('active'); soldBtn.classList.add('active'); }
-  });
-}
+/* Tombol READY/SOLD hanya mengubah form; baru tersimpan lewat "Terapkan Perubahan". */
 function setStock(id, status, btn) {
-  stockState[id] = status;
   const row = btn.closest('.admin-toggle');
   row.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
 
+function saveErrorText(e, prefix) {
+  const denied = e && /permission/i.test(String(e.code || '') + ' ' + String(e.message || ''));
+  return '⚠️ ' + prefix + (denied ? ': ditolak server. Pasang rules.json di Firebase & login ulang.' : ': cek koneksi lalu coba lagi.');
+}
+function withSlowWarning(promise) {
+  const t = setTimeout(() => showToast('⏳ Belum sampai ke server (koneksi lambat/offline). Jangan tutup halaman dulu.', true, 8000), 10000);
+  return promise.finally(() => clearTimeout(t));
+}
+
+/* Hanya bagian yang benar-benar diubah admin yang dikirim, dan tiap bagian
+   disimpan sendiri-sendiri supaya satu kegagalan tidak membatalkan yang lain. */
+function buildSaveJobs() {
+  const jobs = [];
+  const waiting = [];
+
+  const stockUp = {}, saved = [];
+  fruitRows().forEach(row => {
+    const id = row.dataset.id;
+    const cur = readRow(row), base = JSON.parse(row.dataset.base), srv = savedRow(row);
+    const stockChanged = cur.status !== base.status || cur.qty !== base.qty;
+    const priceChanged = cur.price !== '' && cur.price !== base.price;
+    if (stockChanged) stockUp['stok/' + id] = {
+      status: cur.status !== base.status ? cur.status : srv.status,
+      qty: cur.qty !== base.qty ? cur.qty : srv.qty
+    };
+    if (priceChanged) stockUp['harga/' + id] = cur.price;
+    if (stockChanged || priceChanged) saved.push([row, JSON.stringify(cur)]);
+  });
+  if (saved.length) {
+    if (!nodeReady('stok', 'harga')) waiting.push('Stok & Harga');
+    else jobs.push({ label: 'Stok & Harga', run: () => update(ref(db), stockUp), done: () => saved.forEach(([row, v]) => { row.dataset.base = v; }) });
+  }
+
+  if (jokiBase !== null) {
+    const clean = collectJokiForSave(), str = JSON.stringify(clean);
+    if (str !== jokiBase) jobs.push({ label: 'Joki', run: () => set(ref(db, 'joki'), { v: 1, updatedAt: Date.now(), categories: clean }), done: () => { jokiBase = str; } });
+  }
+
+  if (layoutReady && layoutDirty) {
+    const layoutNew = { fruit: layoutEdit.fruit.slice(), skin: layoutEdit.skin.slice() };
+    jobs.push({ label: 'Tata letak', run: () => set(ref(db, 'susunan'), layoutNew), done: () => { layoutDirty = false; } });
+  }
+
+  if (fischBase !== null) {
+    const clean = collectFischForSave();
+    [['cash', 'Fisch C$'], ['jokiLevel', 'Fisch Joki']].forEach(([k, label]) => {
+      const str = JSON.stringify(clean[k]);
+      if (str !== fischBase[k]) jobs.push({ label, run: () => set(ref(db, 'fisch/' + k), clean[k]), done: () => { fischBase[k] = str; } });
+    });
+  }
+
+  if (descBase !== null) {
+    const now = collectDescForSave(), up = {};
+    Object.keys(now).forEach(k => { if (now[k] !== descBase[k]) up[k] = now[k]; });
+    if (Object.keys(up).length) jobs.push({ label: 'Deskripsi', run: () => update(ref(db, 'deskripsi'), up), done: () => { Object.assign(descBase, up); } });
+  }
+  return { jobs, waiting };
+}
+
+let saving = false;
 function applyAdmin() {
+  if (saving) return showToast('⏳ Masih menyimpan, tunggu sebentar…');
   if (!isAdminUser(auth.currentUser)) {
     showToast('⚠️ Sesi login habis, login Google lagi!', true);
     closeAdminPanelFn();
     openAdminLogin();
     return;
   }
-  if (!Object.values(dbLoaded).every(Boolean)) {
-    showToast('⏳ Data dari server belum selesai dimuat, tunggu sebentar lalu simpan lagi', true);
-    return;
+  const { jobs, waiting } = buildSaveJobs();
+  if (!jobs.length) {
+    if (waiting.length) return showToast('⏳ Data server belum selesai dimuat, tunggu sebentar lalu simpan lagi', true);
+    closeAdminPanelFn();
+    return showToast('ℹ️ Tidak ada perubahan untuk disimpan');
   }
-  const saveData = {}, savePriceData = {};
-  let changed = 0;
-  document.querySelectorAll('#tab-buah .fruit-card').forEach(card => {
-    const id = card.dataset.fruitId;
-    if (!id) return;
-    if (stockState[id] !== undefined) {
-      const status = stockState[id];
-      const qtyInput = document.getElementById('qty-' + id);
-      const qty = qtyInput ? (parseInt(qtyInput.value) || 0) : 0;
-      const wasSold = card.classList.contains('sold-card');
-      const willBeSold = status === 'sold';
-      const tag = card.querySelector('.stock-tag');
-      if (willBeSold) { card.classList.add('sold-card'); tag.className = 'stock-tag sold'; tag.textContent = 'SOLD'; }
-      else { card.classList.remove('sold-card'); tag.className = 'stock-tag ready'; tag.textContent = qty > 0 ? `READY(${qty})` : 'READY'; }
-      if (wasSold !== willBeSold) changed++;
-      saveData[id] = { status, qty };
+  const btn = document.getElementById('adminSaveBtn');
+  const label = btn.textContent;
+  const session = panelSession;
+  saving = true; btn.disabled = true; btn.textContent = '⏳ Menyimpan…';
+  const sending = Promise.allSettled(jobs.map(j => new Promise(resolve => resolve(j.run())).then(j.done)));
+  withSlowWarning(sending).then(results => {
+    saving = false; btn.disabled = false; btn.textContent = label;
+    const failed = jobs.filter((j, i) => results[i].status === 'rejected');
+    if (!failed.length && !waiting.length) {
+      if (session === panelSession) closeAdminPanelFn();
+      showToast('✅ Tersimpan permanen: ' + jobs.map(j => j.label).join(', '));
+      return;
     }
-    const priceInput = document.getElementById('price-' + id);
-    if (priceInput) {
-      const newPrice = priceInput.value.trim();
-      if (newPrice) {
-        if (newPrice !== card.dataset.price) {
-          card.dataset.price = newPrice;
-          const priceEl = card.querySelector('.fruit-price');
-          if (priceEl) priceEl.textContent = newPrice;
-          changed++;
-        }
-        savePriceData[id] = newPrice;
-      }
-    }
+    const first = results.find(r => r.status === 'rejected');
+    const names = failed.map(j => j.label).concat(waiting).join(', ');
+    showToast(saveErrorText(first && first.reason, 'Belum tersimpan (' + names + ')'), true, 9000);
   });
-  bindFruitCards();
-
-  const jokiClean = collectJokiForSave();
-  if (JSON.stringify(jokiClean) !== JSON.stringify(jokiState)) changed++;
-  jokiState = jokiClean;
-  renderJokiSections();
-
-  const layoutNew = { fruit: layoutEdit.fruit.slice(), skin: layoutEdit.skin.slice() };
-  if (JSON.stringify(layoutNew) !== JSON.stringify(computeLayout(layoutState))) changed++;
-  layoutState = layoutNew;
-  applyLayout();
-
-  const fischClean = collectFischForSave();
-  if (JSON.stringify(fischClean) !== JSON.stringify(fischState)) changed++;
-  fischState = fischClean;
-  renderFisch();
-
-  const descUpdates = collectDescForSave();
-  let descChanged = false;
-  Object.keys(descUpdates).forEach(k => { if ((descUpdates[k] || null) !== (descState[k] || null)) descChanged = true; });
-  if (descChanged) changed++;
-  descState = {};
-  Object.keys(descUpdates).forEach(k => { if (descUpdates[k]) descState[k] = descUpdates[k]; });
-  applyDeskripsi(descState);
-
-  const updates = {};
-  Object.keys(saveData).forEach(id => { updates['stok/' + id] = saveData[id]; });
-  Object.keys(savePriceData).forEach(id => { updates['harga/' + id] = savePriceData[id]; });
-  updates['joki'] = { v: 1, updatedAt: Date.now(), categories: jokiClean };
-  updates['susunan'] = layoutNew;
-  updates['fisch'] = fischClean;
-  Object.keys(descUpdates).forEach(k => { updates['deskripsi/' + k] = descUpdates[k]; });
-
-  update(ref(db), updates)
-    .then(() => { closeAdminPanelFn(); showToast(`✅ Perubahan disimpan! ${changed} perubahan diterapkan`); })
-    .catch((e) => {
-      const denied = e && /permission/i.test(String(e.code || e.message));
-      showToast(denied ? '⚠️ Ditolak server: cek Rules Firebase & login Google!' : '⚠️ Gagal simpan ke server, cek koneksi!', true);
-    });
 }
 
 /* ---------- Wiring kontrol admin/login (semua elemen pakai id, tanpa inline onclick) ---------- */
