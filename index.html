@@ -293,8 +293,10 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 .admin-joki-cat{padding:10px;margin-bottom:10px;background:#fff;border:1px solid rgba(20,25,45,0.1);border-radius:12px}
 .admin-joki-cat-head{display:flex;gap:6px;margin-bottom:8px}
 .admin-joki-item{display:flex;align-items:center;gap:6px;margin-bottom:6px;content-visibility:auto;contain-intrinsic-height:44px}
+.admin-pos{flex:0 0 46px;width:46px;min-height:38px;padding:0 4px;border:2px solid rgba(255,132,0,0.55);border-radius:8px;background:#fff7ed;color:#0a0f2e;font-family:'Poppins',sans-serif;font-size:0.8rem;font-weight:900;text-align:center;text-align-last:center;cursor:pointer}
+.admin-joki-item.moved,.admin-joki-cat.moved{outline:2px solid #ff8400;outline-offset:1px;background:#fff7ed;border-radius:10px}
 .admin-joki-item .nm{flex:1 1 auto;min-width:0}
-.admin-joki-item .pr{flex:0 0 36%;min-width:0}
+.admin-joki-item .pr{flex:0 0 30%;min-width:0}
 .admin-joki-hint{margin-bottom:8px;font-size:0.68rem;font-weight:700;color:rgba(20,25,45,0.45);line-height:1.5}
 
 /* TOAST notifikasi */
@@ -393,6 +395,15 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 .admin-panel-head{padding:12px 16px}
 .admin-row{padding:9px 10px 10px}
 }
+/* Editor joki di HP: nama selebar baris, harga di bawahnya */
+@media(max-width:600px){
+.admin-joki-item{flex-wrap:wrap;padding:6px 0;margin-bottom:0;border-bottom:1px dashed rgba(20,25,45,0.14);contain-intrinsic-height:94px}
+.admin-joki-item .nm{flex:1 1 calc(100% - 52px)}
+.admin-joki-item .pr{flex:1 1 0;margin-left:52px}
+.admin-joki-cat .admin-joki-cat-head{flex-wrap:wrap;justify-content:flex-end}
+.admin-joki-cat .admin-joki-cat-head .admin-field{flex:1 1 calc(100% - 52px);width:auto;min-width:0}
+}
+
 /* ===== Kerapian kartu buah & jasa joki ===== */
 .fruit-card{display:flex;flex-direction:column;align-items:center;min-width:0}
 .fruit-img-wrap{flex-shrink:0}
@@ -849,7 +860,7 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 <div class="admin-overlay" id="adminPanel">
 <div class="admin-panel-box">
 <div class="admin-panel-head">
-<h3>🛠️ Panel Admin — Edit Toko <small style="font-size:0.6rem;font-weight:700;opacity:0.65;white-space:nowrap">v23.12</small></h3>
+<h3>🛠️ Panel Admin — Edit Toko <small style="font-size:0.6rem;font-weight:700;opacity:0.65;white-space:nowrap">v23.12-2</small></h3>
 <div style="display:flex;gap:7px">
 <button class="admin-close-x" id="adminLogoutBtn" title="Logout">🔒</button>
 <button class="admin-close-x" id="adminCloseBtn">×</button>
@@ -946,7 +957,7 @@ textarea.admin-field{min-height:70px;resize:vertical;font-family:'Poppins',sans-
 </div>
 
 <div class="admin-section-title">⚔️ Layanan Joki (Blox Fruit)</div>
-<div class="admin-joki-hint">Ubah nama/harga layanan, tambah layanan atau kategori baru, lalu tekan <strong>Terapkan Perubahan</strong> di bawah agar tersimpan.</div>
+<div class="admin-joki-hint"><strong>Pilih angka di kiri</strong> untuk mengatur urutan kategori dan layanan (juga di Fisch). Ubah nama/harga, tambah layanan atau kategori baru, lalu tekan <strong>Terapkan Perubahan</strong> di bawah agar tersimpan.</div>
 <div id="adminJokiEditor"></div>
 
 <div class="admin-section-title">🎣 Fisch — C$ Cash</div>
@@ -1796,6 +1807,25 @@ function jInput(cls, value, placeholder, max, data) {
 }
 function jBtn(cls, label, data) { const b = jEl('button', cls, label); b.type = 'button'; Object.keys(data).forEach(k => { b.dataset[k] = data[k]; }); return b; }
 
+/* Pilihan nomor urut (1, 2, 3, ...). Urutan disimpan sebagai urutan daftar di Firebase. */
+function jPos(index, total, data) {
+  const sel = document.createElement('select');
+  sel.className = 'admin-pos';
+  sel.setAttribute('aria-label', 'Urutan ke');
+  for (let n = 0; n < total; n++) sel.add(new Option(String(n + 1), String(n)));
+  sel.value = String(index);
+  Object.keys(data).forEach(k => { sel.dataset[k] = data[k]; });
+  return sel;
+}
+function moveInList(list, from, to) { const [item] = list.splice(from, 1); list.splice(to, 0, item); }
+function showMoved(sel) {
+  if (!sel) return;
+  const box = sel.closest('.admin-joki-item') || sel.closest('.admin-joki-cat');
+  box.classList.add('moved');
+  box.scrollIntoView({ block: 'nearest' });
+  setTimeout(() => box.classList.remove('moved'), 1600);
+}
+
 function renderJokiEditor(focus) {
   const host = document.getElementById('adminJokiEditor');
   if (!host) return;
@@ -1804,6 +1834,7 @@ function renderJokiEditor(focus) {
     const box = jEl('div', 'admin-joki-cat');
     const head = jEl('div', 'admin-joki-cat-head');
     head.append(
+      jPos(ci, jokiEdit.length, { pos: 'cat', ci }),
       jInput('admin-field', cat.title, 'Nama kategori (cth: SWORD SERVICE)', 40, { ci, f: 'title' }),
       jBtn('admin-mini-btn red', '🗑 Kategori', { act: 'delcat', ci })
     );
@@ -1811,6 +1842,7 @@ function renderJokiEditor(focus) {
     cat.items.forEach((it, ii) => {
       const row = jEl('div', 'admin-joki-item');
       row.append(
+        jPos(ii, cat.items.length, { pos: 'item', ci, ii }),
         jInput('admin-field nm', it.name, 'Nama layanan', 60, { ci, ii, f: 'name' }),
         jInput('admin-field pr', it.price, 'Harga (cth: Rp5.000)', 30, { ci, ii, f: 'price' }),
         jBtn('admin-mini-btn red', '✕', { act: 'delitem', ci, ii })
@@ -1848,6 +1880,20 @@ function loadJokiEditor() {
     if (!cat) return;
     if (t.dataset.f === 'title') cat.title = t.value;
     else { const it = cat.items[+t.dataset.ii]; if (it) it[t.dataset.f] = t.value; }
+  });
+  host.addEventListener('change', e => {
+    const t = e.target;
+    if (!t.classList.contains('admin-pos')) return;
+    const ci = +t.dataset.ci, to = +t.value;
+    if (t.dataset.pos === 'cat') {
+      moveInList(jokiEdit, ci, to);
+      renderJokiEditor();
+      showMoved(host.querySelector(`.admin-pos[data-pos="cat"][data-ci="${to}"]`));
+    } else {
+      moveInList(jokiEdit[ci].items, +t.dataset.ii, to);
+      renderJokiEditor();
+      showMoved(host.querySelector(`.admin-pos[data-pos="item"][data-ci="${ci}"][data-ii="${to}"]`));
+    }
   });
   host.addEventListener('click', e => {
     const b = e.target.closest('[data-act]');
@@ -1956,6 +2002,7 @@ function renderSimpleFischEditor(key) {
   (data.rows || []).forEach((r, ri) => {
     const row = jEl('div', 'admin-joki-item');
     row.append(
+      jPos(ri, data.rows.length, { fk: key, ri }),
       jInput('admin-field nm', r.name, 'Nama item/paket', 60, { fk: key, ri, f: 'name' }),
       jInput('admin-field pr', r.price, 'Harga', 30, { fk: key, ri, f: 'price' }),
       jBtn('admin-mini-btn red', '✕', { fk: key, ri, act: 'delrow' })
@@ -1992,6 +2039,14 @@ function loadFischEditor() {
       else if (t.dataset.f === 'orderLabel') data.orderLabel = t.value;
       else if (t.dataset.f === 'note') data.note = t.value;
       else { const row = data.rows[+t.dataset.ri]; if (row) row[t.dataset.f] = t.value; }
+    });
+    host.addEventListener('change', e => {
+      const t = e.target;
+      if (!t.classList.contains('admin-pos')) return;
+      const key = t.dataset.fk, to = +t.value;
+      moveInList(fischEdit[key].rows, +t.dataset.ri, to);
+      renderSimpleFischEditor(key);
+      showMoved(host.querySelector(`.admin-pos[data-ri="${to}"]`));
     });
     host.addEventListener('click', e => {
       const b = e.target.closest('[data-act]');
